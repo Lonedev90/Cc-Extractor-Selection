@@ -19,6 +19,8 @@ SRT altyazı dosyalarındaki belirli bölümleri akıllı algoritmalarla ayıkla
 
 **SONG Butonu**: İçerisinde # karakteri bulunan satırları (şarkı sözleri) algılar ve bunları dosya adı_song.srt olarak kaydeder.
 
+**Eğer** "#" karakteri bulunan satırlar (şarkı sözleri) yoksa Not found uyarısı verir.
+
 **Renk Seçenekleri**: İşlem sırasında Yellow (Sarı) seçilir ise metinler renk koduyla işlenir ve dosya adı_yellow_forced.srt olarak kaydedilir.
 
 **Default Modu**: Sadece büyük harfleri ayırıp dosya adı_forced.srt adıyla standart formatta kaydeder.
@@ -52,6 +54,7 @@ ________________________________________________________________________________
 **UPPERCASE Extraction**: Automatically separates lines written in UPPERCASE (descriptions/shouts) along with their original timestamps.
 
 **SONG Button**: Specifically detects lines containing the # character (lyrics) and saves them as filename_song.srt.
+ **If there are no lines** (lyrics) containing the # character, it will return a "**Not Found**" warning.
 
 **Color Customization**: Applying the Yellow option processes text with color tags and saves it as filename_yellow_forced.srt.
 
