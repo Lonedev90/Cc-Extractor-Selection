@@ -1,25 +1,17 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Lonedev90/Cc-ExtractorSelection/main/white%2Byellow.png" width="200" />
-  <br>
-  <b>Cc-Extractor Selection</b>
+  <img src="https://raw.githubusercontent.com/Lonedev90/Cc-Extractor-Selection/main/white%2Byellow.png" width="150" />
+  
+<p align="center">
+  🌐 <a href="https://lonedev90.github.io/Cc-ExtractorSelection/" target="_blank"><b>Cc-Extractor Selection</b></a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Lonedev90/Cc-Extractor-Selection/main/Cc-ExtractorSelection.gif" width="600" />
 </p>
 
 
-<p align="center">
-  <img 
-  <br>
 
-  <br>
-  <p align="center">
-  https://lonedev90.github.io/Cc-ExtractorSelection/ <br>
-<br>
-    <p align="center">How to use
-    <br>
-    
-![EkranKayd2025-12-31181033-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/53653f39-4ab5-40e0-8c33-4935c72416f9)
-
-
-Cc-Extractor, SRT altyazı dosyalarındaki belirli bölümleri akıllı algoritmalarla ayıklayan pratik bir düzenleme aracıdır.
+SRT altyazı dosyalarındaki belirli bölümleri akıllı algoritmalarla ayıklayan pratik bir düzenleme aracıdır.
 
 **Özellikler**:
 
