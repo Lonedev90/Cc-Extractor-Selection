@@ -114,7 +114,6 @@
         let selectedColor = '#cccccc';
         let currentMode = 'default';
 
-        // Başlangıç ayarları
         window.onload = function() {
             document.getElementById('srtFile').value = "";
             document.getElementById('srtContent').value = "";
@@ -140,14 +139,14 @@
 
             reader.onload = function(e) {
                 const buffer = e.target.result;
-                // UTF-8 olarak dene
-                let decoder = new TextDecoder('utf-8');
-                let content = decoder.decode(buffer);
+                let content = "";
 
-                // Eğer metinde bozulma varsa (yaygın Türkçe karakter testi) Windows-1254 dene
-                if (content.includes('')) {
-                    decoder = new TextDecoder('windows-1254');
-                    content = decoder.decode(buffer);
+                try {
+                    const decoderUtf8 = new TextDecoder('utf-8', { fatal: true });
+                    content = decoderUtf8.decode(buffer);
+                } catch (err) {
+                    const decoderAnsi = new TextDecoder('windows-1254');
+                    content = decoderAnsi.decode(buffer);
                 }
 
                 const processed = filterLogic(content, file.name);
@@ -158,7 +157,6 @@
         }
 
         function filterLogic(content, fileName) {
-            // Satır sonlarını hem Windows (\r\n) hem Unix (\n) için standardize et
             const lines = content.replace(/\r\n/g, '\n').split('\n');
             let results = [];
             let lastTime = "";
@@ -174,9 +172,10 @@
                     let isMatch = false;
 
                     if (currentMode === 'song') {
-                        if (line.includes('#')) isMatch = true;
+                        if (line.indexOf('#') !== -1) {
+                            isMatch = true;
+                        }
                     } else {
-                        // Türkçe karakter duyarlı büyük harf kontrolü
                         const upper = line.toLocaleUpperCase('tr-TR');
                         const lower = line.toLocaleLowerCase('tr-TR');
                         if (line === upper && upper !== lower) {
@@ -197,16 +196,14 @@
 
             const finalOutput = results.join('\n\n');
             if (finalOutput) {
-                // GitHub Pages ve tarayıcı güvenliği için indirme fonksiyonu çağrısı
                 setTimeout(() => download(finalOutput, fileName), 100);
             } else {
-                alert("Kriterlere uygun metin bulunamadı!");
+                alert("Not found");
             }
             return finalOutput;
         }
 
         function download(data, name) {
-            // UTF-8 BOM ekleyerek Türkçe karakterlerin Notepad'de doğru açılmasını sağla
             const BOM = new Uint8Array([0xEF, 0xBB, 0xBF]);
             const blob = new Blob([BOM, data], { type: "text/plain;charset=utf-8" });
             const url = window.URL.createObjectURL(blob);
@@ -222,11 +219,9 @@
             link.href = url;
             link.download = name.replace('.srt', '') + nameExt + ".srt";
             
-            // Gizli linki dokümana ekle ve tetikle
             document.body.appendChild(link);
             link.click();
             
-            // Temizlik
             setTimeout(() => {
                 document.body.removeChild(link);
                 window.URL.revokeObjectURL(url);
@@ -235,4 +230,3 @@
     </script>
 </body>
 </html>
-
