@@ -17,7 +17,7 @@ SRT altyazı dosyalarındaki belirli bölümleri akıllı algoritmalarla ayıkla
 
 **BÜYÜK HARF Tespiti**: Dosyadaki sadece **BÜYÜK HARF** ile yazılmış bölümleri (vurgular, sesli betimlemeler) zaman damgalarıyla birlikte ayırır.
 
-**SONG Butonu**: İçerisinde # karakteri bulunan satırları (şarkı sözleri) algılar ve bunları dosya adı_song.srt olarak kaydeder.
+**SONG Butonu**: İçerisinde # karakteri bulunan satırları (şarkı sözleri sarı renk olur) algılar  dosya adı_song.srt olarak kaydeder.
 
 **Eğer** "#" karakteri bulunan satırlar (şarkı sözleri) yoksa Not found uyarısı verir.
 
@@ -53,7 +53,7 @@ ________________________________________________________________________________
 
 **UPPERCASE Extraction**: Automatically separates lines written in UPPERCASE (descriptions/shouts) along with their original timestamps.
 
-**SONG Button**: Specifically detects lines containing the # character (lyrics) and saves them as filename_song.srt.
+**SONG Button**: Detects lines containing the # character (lyrics appear in yellow) and saves them as filename_song.srt.
  **If there are no lines** (lyrics) containing the # character, it will return a "**Not Found**" warning.
 
 **Color Customization**: Applying the Yellow option processes text with color tags and saves it as filename_yellow_forced.srt.
