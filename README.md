@@ -1,9 +1,14 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/Lonedev90/Cc-Extractor-Selection/main/white%2Byellow.png" width="150" />
   
+<!--
 <p align="center">
-  🌐 <a href="https://lonedev90.github.io/Cc-ExtractorSelection/" target="_blank"><b>Cc-Extractor Selection</b></a>
+  🌐 <a href="https://github.io" target="_blank"><b>Cc-Extractor Selection</b></a>
 </p>
+-->
+
+
+
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Lonedev90/Cc-Extractor-Selection/main/Cc-ExtractorSelection.gif" width="600" />
